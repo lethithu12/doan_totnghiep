@@ -161,15 +161,15 @@ class Header extends StatelessWidget {
                     currentRoute: currentRoute,
                   ),
                   const SizedBox(height: 8),
-                  _MobileNavItem(
-                    label: 'Giỏ hàng',
-                    icon: Icons.shopping_cart,
-                    route: '/cart',
-                    currentRoute: currentRoute,
-                  ),
+                  // _MobileNavItem(
+                  //   label: 'Giỏ hàng',
+                  //   icon: Icons.shopping_cart,
+                  //   route: '/cart',
+                  //   currentRoute: currentRoute,
+                  // ),
                   const SizedBox(height: 8),
                   _MobileAccountButton(currentRoute: currentRoute),
-                  SizedBox(height: MediaQuery.of(sheetContext).padding.bottom + 8),
+                  SizedBox(height: MediaQuery.of(sheetContext).padding.bottom + 10),
                 ],
               ),
             ),
@@ -337,7 +337,7 @@ class _AccountMenuButtonState extends State<_AccountMenuButton> {
             ),
             const SizedBox(width: 6),
             Text(
-              'Tài khoản',
+              'Hi, ${widget._authService.currentUser?.displayName}',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.normal,
                     color: AppColors.headerNavInactive,
@@ -529,7 +529,7 @@ class _MobileAccountButton extends StatelessWidget {
         if (isLoggedIn) {
           return ListTile(
             leading: const Icon(Icons.person),
-            title: const Text('Tài khoản'),
+            title:  Text('Hi, ${snapshot.data?.displayName}'),
             trailing: const Icon(Icons.arrow_forward_ios, size: 16),
             onTap: () {
               Navigator.pop(context); // Close bottom sheet first

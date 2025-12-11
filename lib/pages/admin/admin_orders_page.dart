@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 import 'package:data_table_2/data_table_2.dart';
@@ -159,6 +161,7 @@ class _AdminOrdersPageState extends State<AdminOrdersPage> {
       return StreamBuilder<List<OrderModel>>(
         stream: _orderService.getAllOrders(),
         builder: (context, snapshot) {
+          log('snapshot: ${snapshot.data}');
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
           }

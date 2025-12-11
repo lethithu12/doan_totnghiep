@@ -115,7 +115,7 @@ class MobileProductsView extends StatelessWidget {
                         child: product.imageUrl != null
                             ? CachedNetworkImage(
                                 imageUrl: product.imageUrl!,
-                                fit: BoxFit.cover,
+                                fit: BoxFit.contain,
                                 placeholder: (context, url) => Center(
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2,

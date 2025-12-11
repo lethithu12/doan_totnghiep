@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:responsive_framework/responsive_framework.dart';
@@ -27,12 +29,17 @@ class _AdminProductsPageState extends State<AdminProductsPage> {
   final TextEditingController _searchController = TextEditingController();
   String? _selectedCategoryId;
   String? _selectedStatus;
+  Timer? _searchDebounce;
 
   @override
   void initState() {
     super.initState();
+
     _searchController.addListener(() {
-      setState(() {}); // Trigger rebuild when search changes
+      _searchDebounce?.cancel();
+      _searchDebounce = Timer(const Duration(milliseconds: 2000), () {
+        setState(() {}); // Trigger rebuild when search changes
+      });
     });
   }
 

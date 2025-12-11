@@ -1,4 +1,5 @@
-import 'dart:math';
+import 'dart:developer';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../models/order_model.dart';
@@ -6,6 +7,7 @@ import '../models/order_status.dart';
 import '../models/cart_model.dart';
 import '../models/payment_method.dart';
 import 'product_service.dart';
+import 'dart:math' as math;
 
 class OrderService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -17,7 +19,7 @@ class OrderService {
 
   /// Tạo mã code thanh toán dựa trên phương thức thanh toán
   String _generateOrderCode(PaymentMethod paymentMethod) {
-    final random = Random();
+    final random = math.Random();
     final randomDigits = (1000 + random.nextInt(9000)).toString(); // 4 chữ số ngẫu nhiên
 
     switch (paymentMethod) {

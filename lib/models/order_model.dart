@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'cart_model.dart';
 import 'payment_method.dart';
 import 'order_status.dart';
@@ -60,9 +62,10 @@ class OrderModel {
   }
 
   factory OrderModel.fromMap(String id, Map<String, dynamic> map) {
+    log('map Parse: ${map}');
     return OrderModel(
       id: id,
-      userId: map['userId'] as String,
+      userId: map['userId'] as String? ?? id,
       orderCode: map['orderCode'] as String,
       fullName: map['fullName'] as String,
       phone: map['phone'] as String,

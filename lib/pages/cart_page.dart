@@ -271,7 +271,7 @@ class _CartPageState extends State<CartPage> {
                                         child: ListTile(
                                       leading: Container(
                                         width: 80,
-                                        height: 80,
+                                        height: 120,
                                         decoration: BoxDecoration(
                                           color: Colors.grey[200],
                                           borderRadius: BorderRadius.circular(8),
@@ -281,7 +281,7 @@ class _CartPageState extends State<CartPage> {
                                           child: item.imageUrl != null
                                               ? CachedNetworkImage(
                                                   imageUrl: item.imageUrl!,
-                                                  fit: BoxFit.cover,
+                                                  fit: BoxFit.contain,
                                                   placeholder: (context, url) => Center(
                                                     child: CircularProgressIndicator(
                                                       strokeWidth: 2,
@@ -392,9 +392,7 @@ class _CartPageState extends State<CartPage> {
                                               ),
                                             ),
                                           ],
-                                        ],
-                                      ),
-                                      trailing: Row(
+                                          Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           IconButton(
@@ -429,6 +427,43 @@ class _CartPageState extends State<CartPage> {
                                           ),
                                         ],
                                       ),
+                                        ],
+                                      ),
+                                      // trailing: Row(
+                                      //   mainAxisSize: MainAxisSize.min,
+                                      //   children: [
+                                      //     IconButton(
+                                      //       icon: const Icon(Icons.remove_circle_outline),
+                                      //       onPressed: isOutOfStock ? null : () {
+                                      //         _updateQuantity(item.id, item.quantity - 1);
+                                      //       },
+                                      //     ),
+                                      //     Text(
+                                      //       '${item.quantity}',
+                                      //       style: TextStyle(
+                                      //         color: isOutOfStock ? Colors.red[700] : null,
+                                      //         fontWeight: isQuantityExceeded ? FontWeight.bold : null,
+                                      //       ),
+                                      //     ),
+                                      //     IconButton(
+                                      //       icon: const Icon(Icons.add_circle_outline),
+                                      //       onPressed: (isOutOfStock || item.quantity >= availableQuantity) ? null : () {
+                                      //         _updateQuantity(item.id, item.quantity + 1);
+                                      //       },
+                                      //     ),
+                                      //     const SizedBox(width: 8),
+                                      //     IconButton(
+                                      //       icon: Icon(
+                                      //         Icons.delete_outline,
+                                      //         color: isOutOfStock ? Colors.red[700] : null,
+                                      //       ),
+                                      //       onPressed: () {
+                                      //         _removeItem(item.id);
+                                      //       },
+                                      //       tooltip: 'Xóa sản phẩm',
+                                      //     ),
+                                      //   ],
+                                      // ),
                                     ),
                                   );
                                     },
@@ -564,7 +599,7 @@ class _CartPageState extends State<CartPage> {
                                             child: item.imageUrl != null
                                                 ? CachedNetworkImage(
                                                     imageUrl: item.imageUrl!,
-                                                    fit: BoxFit.cover,
+                                                    fit: BoxFit.contain,
                                                     placeholder: (context, url) => Center(
                                                       child: CircularProgressIndicator(
                                                         strokeWidth: 2,

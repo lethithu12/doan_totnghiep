@@ -127,7 +127,7 @@ class DynamicSection extends StatelessWidget {
                                         height: imageHeight,
                                         width: double.infinity,
                                         decoration: BoxDecoration(
-                                          color: Colors.grey[200],
+                                          color: Colors.white,
                                           borderRadius: const BorderRadius.vertical(
                                             top: Radius.circular(12),
                                           ),
@@ -139,7 +139,7 @@ class DynamicSection extends StatelessWidget {
                                           child: product.imageUrl != null
                                               ? CachedNetworkImage(
                                                   imageUrl: product.imageUrl!,
-                                                  fit: BoxFit.cover,
+                                                  fit: BoxFit.contain,
                                                   color: isOutOfStock ? Colors.black.withOpacity(0.5) : null,
                                                   colorBlendMode: isOutOfStock ? BlendMode.darken : null,
                                                   placeholder: (context, url) =>

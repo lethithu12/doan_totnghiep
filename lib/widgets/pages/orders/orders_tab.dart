@@ -5,11 +5,11 @@ import '../../../services/order_service.dart';
 import 'order_card.dart';
 
 class OrdersTab extends StatelessWidget {
-  final OrderStatus status;
+  final List<OrderStatus> statuses;
 
   const OrdersTab({
     super.key,
-    required this.status,
+    required this.statuses,
   });
 
   @override
@@ -58,7 +58,7 @@ class OrdersTab extends StatelessWidget {
 
         final allOrders = snapshot.data ?? [];
         // Filter orders by status
-        final filteredOrders = allOrders.where((order) => order.status == status).toList();
+        final filteredOrders = allOrders.where((order) => statuses.contains(order.status)).toList();
 
         if (filteredOrders.isEmpty) {
           return Center(
@@ -79,7 +79,7 @@ class OrdersTab extends StatelessWidget {
                 ),
                 const SizedBox(height: 24),
                 Text(
-                  'Chưa có đơn hàng ${status.customerDisplayName}',
+                  'Chưa có đơn hàng ',
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         color: Colors.grey[700],
                         fontWeight: FontWeight.w600,
@@ -87,7 +87,7 @@ class OrdersTab extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Các đơn hàng ${status.customerDisplayName.toLowerCase()} sẽ hiển thị ở đây',
+                  'Các đơn hàng ${statuses.map((status) => status.customerDisplayName).join(', ').toLowerCase()} sẽ hiển thị ở đây',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: Colors.grey[500],
                       ),

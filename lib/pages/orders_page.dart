@@ -56,6 +56,8 @@ class _OrdersPageState extends State<OrdersPage> with SingleTickerProviderStateM
             child: TabBar(
               controller: _tabController,
               labelColor: Colors.white,
+              indicatorPadding: EdgeInsets.symmetric(horizontal: 0),
+              indicatorWeight: 0,
               unselectedLabelColor: Colors.grey[700],
               indicator: BoxDecoration(
                 gradient: LinearGradient(
@@ -65,6 +67,7 @@ class _OrdersPageState extends State<OrdersPage> with SingleTickerProviderStateM
                   ],
                 ),
               ),
+              padding: EdgeInsets.symmetric(horizontal: 0),
               indicatorSize: TabBarIndicatorSize.tab,
               dividerColor: Colors.transparent,
               labelStyle: const TextStyle(
@@ -75,6 +78,7 @@ class _OrdersPageState extends State<OrdersPage> with SingleTickerProviderStateM
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
+              isScrollable: true,
               tabs: const [
                 Tab(text: 'Chờ xử lý'),
                 Tab(text: 'Đang giao'),
@@ -89,10 +93,10 @@ class _OrdersPageState extends State<OrdersPage> with SingleTickerProviderStateM
             child: TabBarView(
               controller: _tabController,
               children: [
-                OrdersTab(status: OrderStatus.pending),
-                OrdersTab(status: OrderStatus.delivering),
-                OrdersTab(status: OrderStatus.completed),
-                OrdersTab(status: OrderStatus.cancelled),
+                OrdersTab(statuses: [OrderStatus.pending,OrderStatus.confirmed,OrderStatus.processing]),
+                OrdersTab(statuses: [OrderStatus.delivering]),
+                OrdersTab(statuses: [OrderStatus.completed]),
+                OrdersTab(statuses: [OrderStatus.cancelled]),
                 const MyReviewsTab(),
               ],
             ),

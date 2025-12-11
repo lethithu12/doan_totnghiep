@@ -754,7 +754,7 @@ class _ProductCard extends StatelessWidget {
                                               Container(
                                                 width: double.infinity,
                                                 decoration: BoxDecoration(
-                                                  color: Colors.grey[200],
+                                                  color: Colors.white,
                                                   borderRadius: const BorderRadius.vertical(
                         top: Radius.circular(16),
                                                   ),
@@ -766,13 +766,13 @@ class _ProductCard extends StatelessWidget {
                       child: product.imageUrl != null
                           ? CachedNetworkImage(
                               imageUrl: product.imageUrl!,
-                              fit: BoxFit.cover,
+                              fit: BoxFit.contain,
                               width: double.infinity,
                               height: double.infinity,
                               color: isOutOfStock ? Colors.black.withOpacity(0.5) : null,
                               colorBlendMode: isOutOfStock ? BlendMode.darken : null,
                               placeholder: (context, url) => Container(
-                                color: Colors.grey[200],
+                                color: Colors.white,
                                 child: Center(
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2,
